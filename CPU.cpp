@@ -14,7 +14,7 @@ CPU::CPU() {
 Instruction CPU::fetch(Memory &memory) {
     uint8_t firstPart = memory.read(pc);
     uint8_t secondPart = memory.read(pc+1);
-    ir = (firstPart << 8) | secondPart;
+    ir = (static_cast<uint16_t>(firstPart) << 8) | secondPart;
     pc += 2;
     return Instruction(ir);
 }

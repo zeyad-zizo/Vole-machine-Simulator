@@ -28,7 +28,7 @@ void Menu::handleLoadProgram() {
     cin >> filename;
     vector<uint8_t> bytes;
     if (loader.loadFromFile(filename, bytes)) {
-        if (machine.loadProgram(startaddress, bytes)) {
+        if (!bytes.empty() && machine.loadProgram(startaddress, bytes)){
             cout << "File loaded successfully!\n";
         }
     }
@@ -38,7 +38,7 @@ void Menu::handleDisplayState() {
     CPU& cpu = machine.getCPU();
     Memory& memory = machine.getMemory();
     Screen& screen = machine.getScreen();
-    cout << "\n=============== CPU Status ===============\n\n";
+    cout << "\n=============== CPU STATUS ===============\n\n";
     cout << "PC: " << hex << uppercase << (int)cpu.getPC() << "\nIR: " << setfill('0') << setw(4) << (int)cpu.getIR();
     cout << "\nREGISTERS:\n";
     for (int i = 0; i < 16; ++i) {
@@ -46,19 +46,26 @@ void Menu::handleDisplayState() {
              << setfill('0') << setw(2) << (int)cpu.getRegister(i) << "  ";
         if ((i + 1) % 4 == 0) cout << "\n";
     }
+    cout << "\n================ MEMORY STATUS ================\n";
+    memory.displayMatrix();
+    cout << "\n===============================================\n";
 }
 
 void Menu::handleRunMode(){
     int choice;
     cout << "Choose Run Mode:\n(1) Execute single step\n(2) Run entire program\n";
-    while (!(cin >> choice)){
+    while (cin >> choice){
         if (choice == 1) {
-            machine.step();
-            cout << "program executed successfully!\n";
+            if (machine.step()) {
+                run();
+                cout << "program executed successfully!\n";
+            }
         }
         else if (choice == 2) {
-            machine.run();
-            cout << "program executed successfully!\n";
+            if (machine.run()) {
+                run();
+                cout << "program executed successfully!\n";
+            }
         }
         else {
             cout << "Error: please enter 1 OR 2\n";
@@ -75,6 +82,7 @@ void Menu::run() {
         if(!(cin >> choice)) {
             cin.clear();
             cin.ignore();
+            cout << "Error: Invalid choice! Please enter a number.\n";
             continue;
         }
         switch (choice) {
@@ -83,6 +91,7 @@ void Menu::run() {
                 break;
             case 2:
                 handleRunMode();
+
                 break;
             case 3:
                 handleDisplayState();

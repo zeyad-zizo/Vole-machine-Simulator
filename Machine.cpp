@@ -23,11 +23,10 @@ bool Machine::step() {
     return cpu.decodeAndExcute(instr, memory);
 }
 
-void Machine::run() {
-    bool running = true;
-    while (running) {
-        running = step(); // step ترجع false لو وصلنا لأمر Halt (C000)
+bool Machine::run() {
+    while (step()) {
     }
+    return true;
 }
 
 void Machine::reset(uint8_t address) {

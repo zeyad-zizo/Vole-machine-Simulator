@@ -15,7 +15,7 @@ public:
      Machine();
      bool loadProgram(uint8_t startAddress, vector<uint8_t> bytes);
      bool step();
-     void run();
+     bool run();
      void reset(uint8_t address);
      Memory& getMemory();
      CPU& getCPU();
