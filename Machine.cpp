@@ -24,7 +24,10 @@ bool Machine::step() {
 }
 
 void Machine::run() {
-    while (step()){}
+    bool running = true;
+    while (running) {
+        running = step(); // step ترجع false لو وصلنا لأمر Halt (C000)
+    }
 }
 
 void Machine::reset(uint8_t address) {
